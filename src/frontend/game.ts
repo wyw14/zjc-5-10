@@ -334,7 +334,8 @@ function showQuestion() {
   questionText.textContent = q.expression + ' = ?';
 
   optionBtns.forEach((btn, i) => {
-    btn.textContent = String(q.options[i]);
+    const btnText = btn.querySelector('.btn-text')!;
+    btnText.textContent = String(q.options[i]);
     btn.className = 'option-btn';
     btn.disabled = false;
   });
@@ -444,6 +445,22 @@ function handleAnswer(idx: number) {
 
 optionBtns.forEach((btn, i) => {
   btn.addEventListener('click', () => handleAnswer(i));
+});
+
+document.addEventListener('keydown', (e: KeyboardEvent) => {
+  if (e.key === 'Enter') {
+    if (!overlay.classList.contains('hidden')) {
+      startGame();
+    }
+    return;
+  }
+
+  const keyMap: Record<string, number> = { '1': 0, '2': 1, '3': 2 };
+  const idx = keyMap[e.key];
+  if (idx !== undefined) {
+    if (isLocked || currentIndex >= questions.length) return;
+    handleAnswer(idx);
+  }
 });
 
 startBtn.addEventListener('click', startGame);
